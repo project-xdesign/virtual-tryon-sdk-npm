@@ -1,0 +1,49 @@
+{
+  "name": "snapit_sdk",
+  "version": "1.0.0",
+  "description": "Official Snapmydesign (SMD) Virtual Try-On (VTON) SDK for JavaScript and TypeScript",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": {
+        "import": "./dist/index.d.mts",
+        "require": "./dist/index.d.ts"
+      },
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "VERSION"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "test": "node --import tsx --test tests/client.test.ts",
+    "example": "tsx example/index.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "snapmydesign",
+    "vton",
+    "virtual-try-on",
+    "fashion",
+    "tryon",
+    "ai",
+    "sdk"
+  ],
+  "author": "Snapmydesign",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "dotenv": "^17.4.2",
+    "tsup": "^8.0.2",
+    "tsx": "^4.22.4",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "snapit_sdk": "^1.0.0"
+  }
+}
